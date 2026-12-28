@@ -21,7 +21,7 @@ window.SITE = {
     affiliation: "Tsinghua University",
     // 首屏大标题：headline 为黑色部分，headlineAccent 为紫色部分
     headline: "Autonomous medical robots,",
-    headlineAccent: "from perception to action.",
+   // headlineAccent: "from perception to action.",
     bio: "My research spans the structural design and autonomous control of medical robots — with a focus on robot learning at the intersection of robotics and AI, toward a future where medical robots can perceive, decide and act autonomously in clinical tasks.",
     motto: "To the pioneers who lead, the companions who walk beside, and the successors yet to stride.",
     email: "ningguochen@tsinghua.edu.cn",
