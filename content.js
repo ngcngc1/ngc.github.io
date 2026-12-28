@@ -17,7 +17,7 @@ window.SITE = {
   profile: {
     name: "Guochen Ning",
     nameZh: "宁国琛",
-    role: "Assistant Professor & Principal Investigator",
+    role: "Associate Professor & Principal Investigator",
     affiliation: "Tsinghua University",
     // 首屏大标题：headline 为黑色部分，headlineAccent 为紫色部分
     headline: "Autonomous medical robots,",
@@ -39,7 +39,7 @@ window.SITE = {
                             {piProjects} 主持项目数   {yearRange} 论文年份范围     */
   stats: [
     { value: "{publications}", label: "Publications listed, {yearRange}, in Nature Communications, MIA, ICRA, IROS, MICCAI & IEEE journals" },
-    { value: "{directions}",   label: "Research directions — robotic ultrasound, robot design, autonomous surgery & learning, image analysis" },
+    { value: "{directions}",   label: "Research directions — robotic ultrasound, medical robot design, autonomous surgery & learning, medical image analysis" },
     { value: "{piProjects}",   label: "Research projects led as Principal Investigator" },
     { value: "¥2.0M",          label: "National Key R&D Program of China project as PI, 2026–2027" }
   ],
@@ -54,7 +54,6 @@ window.SITE = {
       {
         id: "us",
         title: "Robotic Ultrasound",
-        titleZh: "机器人超声",
         short: "Robotic Ultrasound",
         desc: "Autonomous robotic ultrasound that guides the probe, servos in 3D and screens without a sonographer’s hand on it — from autonomous liver sonography and elastography-driven screening to gaze-driven hands-free scanning.",
         tags: ["Probe guidance", "3D ultrasound servoing", "Autonomous screening"],
@@ -63,7 +62,6 @@ window.SITE = {
       {
         id: "design",
         title: "Medical Robot Structural Design",
-        titleZh: "医疗机器人结构设计",
         short: "Robot Design",
         desc: "Lightweight, compact mechanisms built for the clinic — cable-driven portable ultrasound robots, miniature spring-based continuum manipulators and soft-tip hydraulically steerable catheters.",
         tags: ["Cable-driven mechanisms", "Continuum manipulators", "Steerable catheters"],
@@ -72,7 +70,6 @@ window.SITE = {
       {
         id: "auto",
         title: "Autonomous Surgical Manipulation & Robot Learning",
-        titleZh: "自主手术操作与机器人学习",
         short: "Autonomous Surgery & Learning",
         desc: "Learned policies for manipulation in soft, deformable anatomy — reinforcement and imitation learning for autonomous tissue retraction, bronchoscope navigation and compliant contact control.",
         tags: ["Reinforcement learning", "Imitation learning", "Deformable tissue manipulation"],
@@ -81,11 +78,10 @@ window.SITE = {
       {
         id: "imaging",
         title: "Medical Image Analysis",
-        titleZh: "医学影像分析",
         short: "Image Analysis",
         desc: "Diffusion-based cross-modality synthesis, segmentation and registration, depth estimation and 3D surgical scene reconstruction — image understanding that feeds robotic perception and decision-making.",
         tags: ["Diffusion models", "Segmentation & registration", "3D scene reconstruction"],
-        image: "miccai2025.jpg"
+        image: "mia2026.jpg"
       }
     ]
   },
@@ -110,17 +106,6 @@ window.SITE = {
         image: "nc2026.jpg",
         video: "",
         link: "https://www.nature.com/articles/s41467-026-79007-5"
-      },
-      {
-        tab: "High-Frequency 3D Servoing",
-        venue: "IEEE ICRA 2026 · Oral",
-        title: "Breaking the Latency Barrier: Synergistic Perception and Control for High-Frequency 3D Ultrasound Servoing",
-        authors: "Yizhao Qian, Yujie Zhu, Jiayuan Luo, Li Liu, Yixuan Yuan, Hongen Liao, Guochen Ning*",
-        desc: "Co-designed perception and control that removes the latency bottleneck in 3D ultrasound servoing, enabling responsive closed-loop probe motion at high frequency.",
-        tags: ["Robotic Ultrasound", "3D Servoing", "Perception–Control Co-design"],
-        image: "icra2026.jpg",
-        video: "",
-        link: "https://ieeexplore.ieee.org/abstract/document/11697234"
       },
       {
         tab: "Autonomous Tissue Retraction",
