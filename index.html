@@ -1,596 +1,565 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Guochen Ning</title>
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      margin: 0;
-      padding: 2rem 1rem;
-      max-width: 900px;
-      margin-left: auto;
-      margin-right: auto;
-      line-height: 1.6;
-      color: rgb(102, 8, 116);
-      background: url('background.jpg') no-repeat center center fixed;
-      background-size: cover;
-      background-attachment: fixed;
-    }
-    h1, h2, h3, p, li, a {
-      color: rgb(102, 8, 116);
-    }
-    header {
-      background: rgba(255, 255, 255, 0.85);
-      padding: 2rem;
-      border-radius: 10px;
-      margin-bottom: 1.5rem;
-      text-align: center;
-    }
-    nav {
-      text-align: center;
-      margin-bottom: 1.5rem;
-    }
-    nav button {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid #ccc;
-      padding: 0.5rem 1rem;
-      margin: 0.3rem;
-      cursor: pointer;
-      border-radius: 25px;
-      font-weight: bold;
-      transition: all 0.2s ease-in-out;
-    }
-    nav button:hover {
-      background-color: #660874;
-      color: white;
-    }
-    nav button.active {
-      background-color: #660874;
-      color: white;
-      border-color: #660874;
-    }
-    .section {
-      display: none;
-      background: rgba(255, 255, 255, 0.85);
-      padding: 1.5rem;
-      border-radius: 10px;
-      margin-bottom: 2rem;
-    }
-    .section.active {
-      display: block;
-    }
-    .profile-img {
-      max-width: 240px;
-      border-radius: 10%;
-      margin-top: 1rem;
-    }
-    .publication {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-    .publication img {
-      width: 240px;
-      height: auto;
-      border: 1px solid #ccc;
-    }
-    @media (max-width: 600px) {
-      .publication {
-        flex-direction: column;
-        align-items: center;
-      }
-      .publication img {
-        width: 100%;
-        max-width: 300px;
-      }
-    }
-    .counter {
-      margin-top: 1rem;
-      font-size: 0.9rem;
-      color: #555;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guochen Ning — Medical Robotics &amp; AI | Tsinghua University</title>
+<meta name="description" content="Dr. Guochen Ning (宁国琛), Assistant Professor and PI at Tsinghua University. Research on robotic ultrasound, medical robot structural design, autonomous surgical manipulation and robot learning, and medical image analysis.">
+<meta property="og:title" content="Guochen Ning — Medical Robotics &amp; AI | Tsinghua University">
+<meta property="og:description" content="Robotic ultrasound, medical robot structural design, autonomous surgical manipulation and robot learning, and medical image analysis.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#660874">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23660874'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='600' text-anchor='middle' fill='%23fff'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 字体异步加载：即使字体服务不可用，页面也会立即用系统字体显示 -->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  /* 主题色：清华紫 #660874 */
+  --accent:#660874; --accent-ink:#580767; --accent-deep:#43054d; --accent-soft:#f6eff8; --accent-tint:#ead9ef; --accent-light:#ddb6e6;
+  --bg:#fcfbfd; --surface:#ffffff; --ink:#1d1622; --muted:#5f5767; --faint:#8d8595;
+  --line:#ece7ef; --line-dark:#d9d1de;
+  --night:#1f0a25; --night-2:#2c1034; --night-line:#4c2e55; --night-muted:#bcabc4;
+  --serif:"Newsreader","Noto Serif CJK SC","Songti SC","STSong",Georgia,serif;
+  --sans:"Inter","Noto Sans CJK SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --wrap:1180px; --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;border-top:3px solid var(--accent)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+::selection{background:var(--accent);color:#fff}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent)}
+h2.sec-title{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-.01em;margin:14px 0 8px;text-wrap:balance}
+.sec-lead{color:var(--muted);max-width:62ch;text-wrap:pretty}
+section{padding:84px 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.site-error{background:#fff4e5;border-bottom:1px solid #f0c98a;color:#6b4300;padding:14px 20px;font-size:14.5px;text-align:center}
+
+/* ── Nav ─────────────────────────────── */
+.nav{position:sticky;top:0;z-index:50;background:rgba(252,251,253,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
+.brand{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.brand small{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.14em;margin-left:10px;text-transform:uppercase;font-weight:400}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);padding:9px 13px;border-radius:99px;transition:.18s;white-space:nowrap}
+.nav-links a:hover{color:var(--ink);background:#f3eef5}
+.nav-links a.active{color:var(--accent-ink);background:var(--accent-soft);font-weight:600}
+.nav-links a.nav-cta{background:var(--accent);color:#fff;font-weight:600;padding:9px 18px;margin-left:6px}
+.nav-links a.nav-cta:hover{background:var(--accent-deep);color:#fff}
+.menu-btn{display:none;background:none;border:1px solid var(--line-dark);border-radius:9px;width:44px;height:44px;cursor:pointer;font-size:18px;color:var(--ink)}
+
+/* ── Hero ─────────────────────────────── */
+.hero{padding:72px 0 0;border-bottom:1px solid var(--line);background:radial-gradient(900px 420px at 88% -8%,rgba(102,8,116,.085),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:end}
+.hero-motto{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:17px;margin-bottom:20px;padding-left:16px;border-left:2px solid var(--accent)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(42px,6vw,76px);line-height:1.03;letter-spacing:-.015em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent)}
+.hero-role{margin-top:22px;font-size:18px;color:var(--ink)}
+.hero-role b{font-weight:600}
+.hero-bio{margin-top:16px;color:var(--muted);max-width:58ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 22px;border-radius:99px;font-size:14.5px;font-weight:600;transition:.18s;border:1px solid transparent;cursor:pointer}
+.btn-solid{background:var(--accent);color:#fff}
+.btn-solid:hover{background:var(--accent-deep)}
+.btn-ghost{background:var(--surface);border-color:var(--line-dark);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent-ink)}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:14px}
+.hero-links a{color:var(--muted);border-bottom:1px solid var(--line-dark);padding-bottom:2px;transition:.18s}
+.hero-links a:hover{color:var(--accent-ink);border-color:var(--accent)}
+.hero-photo{position:relative}
+.photo-wrap{position:relative}
+.photo-wrap::before{content:"";position:absolute;inset:16px -14px -14px 16px;background:var(--accent);border-radius:var(--radius)}
+.hero-photo img{position:relative;width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:top center;border-radius:var(--radius);background:#eee}
+.hero-photo figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:26px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border-top:1px solid var(--line)}
+.stat{padding:26px 24px 30px;border-right:1px solid var(--line)}
+.stat:first-child{padding-left:0}
+.stat:last-child{border-right:0}
+.stat .num{font-family:var(--serif);font-size:clamp(30px,3.4vw,42px);font-weight:500;font-variant-numeric:tabular-nums;line-height:1;color:var(--accent)}
+.stat .lbl{margin-top:9px;font-size:13px;color:var(--muted);max-width:26ch}
+
+/* ── Research directions ─────────────────────────────── */
+.dir-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:44px}
+.dir{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.dir:hover{border-color:var(--accent-tint);transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(102,8,116,.35)}
+.dir-img{aspect-ratio:16/8;overflow:hidden;background:#fff;border-bottom:1px solid var(--line);padding:16px}
+.dir-img img{width:100%;height:100%;object-fit:contain;transition:transform .5s ease}
+.dir:hover .dir-img img{transform:scale(1.025)}
+.dir-body{padding:24px 26px 24px;display:flex;flex-direction:column;flex:1}
+.dir-no{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.16em;display:flex;gap:12px;align-items:center}
+.dir-no span{color:var(--faint);letter-spacing:.08em;font-family:var(--sans);font-size:13px}
+.dir h3{font-family:var(--serif);font-size:24px;font-weight:560;margin:8px 0 8px;line-height:1.25;text-wrap:balance}
+.dir p.desc{color:var(--muted);font-size:15px}
+.dir-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted);background:var(--bg);white-space:nowrap}
+.dir-more{margin-top:auto;padding-top:18px}
+.dir-more button{background:none;border:0;cursor:pointer;color:var(--accent-ink);font-weight:600;font-size:14px;padding:8px 0;min-height:40px;border-bottom:1px solid transparent}
+.dir-more button:hover{border-bottom-color:var(--accent)}
+
+/* ── Featured / video stage ─────────────────────────────── */
+.featured{background:var(--night);background-image:radial-gradient(900px 520px at 12% -10%,rgba(132,24,150,.5),transparent 65%),radial-gradient(700px 480px at 100% 110%,rgba(102,8,116,.38),transparent 60%);color:#f5eff7}
+.featured .sec-lead{color:var(--night-muted)}
+.featured .eyebrow{color:var(--accent-light)}.featured .eyebrow::before{background:var(--accent-light)}
+.feat-tabs{display:flex;flex-wrap:wrap;gap:9px;margin:38px 0 26px}
+.feat-tab{background:transparent;border:1px solid var(--night-line);color:#d6c8dc;border-radius:99px;padding:9px 17px;font-size:13.5px;cursor:pointer;transition:.18s;min-height:44px}
+.feat-tab:hover{border-color:var(--accent-light);color:#fff}
+.feat-tab[aria-selected="true"]{background:#fff;color:var(--accent-deep);border-color:#fff;font-weight:600}
+.feat-stage{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:start}
+.video-frame{position:relative;border-radius:var(--radius);overflow:hidden;background:#fff;aspect-ratio:16/9;border:1px solid var(--night-line);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.video-frame .poster{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;padding:14px;cursor:zoom-in;display:block}
+.video-frame .poster img{width:100%;height:100%;object-fit:contain}
+.video-frame video,.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.video-overlay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(31,10,37,.38);cursor:pointer;border:0;width:100%;transition:.2s}
+.video-overlay:hover{background:rgba(31,10,37,.52)}
+.play-btn{width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 12px 34px rgba(0,0,0,.4);transition:transform .2s}
+.video-overlay:hover .play-btn{transform:scale(1.07)}
+.play-btn svg{margin-left:5px}
+[hidden]{display:none!important}
+.video-caption{margin-top:13px;font-size:13px;color:var(--night-muted);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.video-caption .soon{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-light)}
+.feat-info .venue-line{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-light)}
+.feat-info h3{font-family:var(--serif);font-size:clamp(23px,2.6vw,32px);font-weight:500;line-height:1.22;margin:14px 0 14px;text-wrap:balance}
+.feat-info .authors{color:var(--night-muted);font-size:14.5px;line-height:1.7}
+.feat-info .authors b{color:#fff;font-weight:600}
+.feat-info .desc{color:#e3d8e8;font-size:15.5px;margin-top:16px;text-wrap:pretty}
+.feat-info .tag{background:rgba(255,255,255,.05);border-color:var(--night-line);color:#d6c8dc}
+.feat-info .btn{margin-top:24px}
+.btn-light{background:#fff;color:var(--accent-deep)}.btn-light:hover{background:var(--accent-light);color:var(--night)}
+.feat-progress{display:flex;gap:6px;margin-top:28px}
+.feat-progress button{flex:1;height:44px;background:none;border:0;cursor:pointer;padding:0;position:relative}
+.feat-progress button::before{content:"";position:absolute;top:10px;left:0;right:0;height:2px;background:var(--night-line)}
+.feat-progress button::after{content:"";position:absolute;top:10px;left:0;height:2px;width:0;background:var(--accent-light);transition:width .3s}
+.feat-progress button.on::after{width:100%}
+.feat-progress button span{position:absolute;top:20px;left:0;font-family:var(--mono);font-size:10px;color:var(--night-muted);letter-spacing:.1em}
+
+/* ── Publications ─────────────────────────────── */
+.pub-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:38px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%;margin-bottom:4px}
+.chip{border:1px solid var(--line-dark);background:var(--surface);border-radius:99px;padding:8px 16px;font-size:13.5px;cursor:pointer;min-height:44px;transition:.18s;color:var(--muted)}
+.chip:hover{color:var(--accent-ink);border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.chip small{opacity:.7;font-size:12px;margin-left:5px;font-variant-numeric:tabular-nums}
+.search-box{flex:0 1 380px;display:flex;align-items:center;gap:9px;border:1px solid var(--line-dark);background:var(--surface);border-radius:99px;padding:0 16px;min-height:44px;color:var(--faint)}
+.search-box:focus-within{border-color:var(--accent)}
+.search-box input{border:0;background:none;font:inherit;font-size:14px;width:100%;min-width:0;color:var(--ink)}
+.search-box input:focus{outline:none}
+select.year{background:var(--surface);border:1px solid var(--line-dark);border-radius:99px;padding:0 14px;font:inherit;font-size:14px;min-height:44px;color:var(--ink);cursor:pointer}
+.pub-count{font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.08em;margin:14px 0 4px}
+.pub-list{border-top:1px solid var(--line)}
+.pub{display:grid;grid-template-columns:236px 1fr;gap:28px;padding:26px 8px;border-bottom:1px solid var(--line);align-items:start;transition:background .15s}
+.pub:hover{background:#f9f5fa}
+.pub-thumb{position:relative;display:block;width:100%;aspect-ratio:16/10;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;padding:8px;cursor:zoom-in;transition:.18s}
+.pub-thumb img{width:100%;height:100%;object-fit:contain}
+.pub-thumb:hover{border-color:var(--accent);box-shadow:0 12px 26px -16px rgba(102,8,116,.5)}
+.pub-thumb .zoom{position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:14px;opacity:0;transition:.18s}
+.pub-thumb:hover .zoom,.pub-thumb:focus-visible .zoom{opacity:1}
+.pub-thumb.empty{cursor:default;display:grid;place-items:center;background:var(--accent-soft);border-style:dashed;border-color:var(--accent-tint);color:var(--accent);font-family:var(--serif);font-style:italic;font-size:15px;text-align:center;line-height:1.35}
+.pub-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:7px}
+.pub-year{font-family:var(--mono);font-size:12.5px;color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.pub-venue{font-family:var(--serif);font-style:italic;font-size:15.5px;color:var(--ink)}
+.badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:5px;padding:2px 8px;white-space:nowrap}
+.pub h3{font-size:17.5px;font-weight:600;line-height:1.42;text-wrap:pretty}
+.pub h3 a:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+.pub .authors{margin-top:6px;font-size:13.5px;color:var(--muted);line-height:1.6}
+.pub .authors b{color:var(--ink);font-weight:600}
+.pub-foot{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:12px}
+.pub-foot .tag{background:var(--accent-soft);border-color:var(--accent-tint);color:var(--accent-ink)}
+.pub-link{margin-left:auto;font-size:13.5px;font-weight:600;color:var(--accent-ink);padding:6px 0;border-bottom:1px solid var(--accent-tint);white-space:nowrap}
+.pub-link:hover{border-color:var(--accent)}
+.pub-empty{padding:56px 0;text-align:center;color:var(--muted);border-bottom:1px solid var(--line)}
+.pub-empty b{font-family:var(--serif);font-size:22px;color:var(--ink);display:block;margin-bottom:6px;font-weight:500}
+.pub-more{display:flex;justify-content:center;margin-top:30px}
+
+/* ── Lightbox ─────────────────────────────── */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(24,8,29,.9);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;gap:16px}
+.lightbox.open{display:flex}
+.lightbox figure{max-width:min(1200px,94vw);display:flex;flex-direction:column;gap:14px;align-items:center}
+.lightbox img{max-width:100%;max-height:74vh;background:#fff;border-radius:10px;padding:12px;object-fit:contain}
+.lightbox figcaption{color:#f1e8f4;font-size:14.5px;text-align:center;max-width:80ch;line-height:1.5}
+.lightbox figcaption small{display:block;color:var(--accent-light);font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.lightbox figcaption a{color:#fff;border-bottom:1px solid var(--accent-light);font-weight:600;white-space:nowrap}
+.lightbox-close{position:absolute;top:16px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer}
+.lightbox-close:hover{background:rgba(255,255,255,.2)}
+
+/* ── Projects / funding ─────────────────────────────── */
+.fund-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:44px;margin-top:40px;align-items:start}
+.fund-table{border-top:2px solid var(--accent)}
+.fund-row{display:grid;grid-template-columns:118px 1fr auto;gap:18px;padding:18px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.fund-row .period{font-family:var(--mono);font-size:12.5px;color:var(--accent);font-variant-numeric:tabular-nums}
+.fund-row .what{font-size:15.5px;font-weight:550;line-height:1.5}
+.fund-row .what small{display:block;font-weight:400;color:var(--faint);font-size:12.5px;font-family:var(--mono);margin-top:3px;letter-spacing:.04em}
+.fund-row .amount{font-family:var(--serif);font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fund-note{background:var(--accent-soft);border:1px solid var(--accent-tint);border-radius:var(--radius);padding:26px}
+.fund-note h3{font-family:var(--serif);font-size:21px;font-weight:560;margin-bottom:12px}
+.fund-note p{color:var(--muted);font-size:14.5px}
+.fund-note ul{list-style:none;margin-top:16px}
+.fund-note li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--accent-tint);font-size:13.5px}
+.fund-note li b{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;color:var(--accent-ink)}
+.fund-note li span{color:var(--muted)}
+
+/* ── Contact ─────────────────────────────── */
+.contact{background:var(--accent);color:#fff;background-image:radial-gradient(800px 420px at 0% 0%,rgba(255,255,255,.12),transparent 60%)}
+.contact-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.contact .eyebrow{color:var(--accent-light)}.contact .eyebrow::before{background:var(--accent-light)}
+.contact h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4vw,46px);line-height:1.12;margin-top:14px;text-wrap:balance}
+.contact p.lead{margin-top:16px;color:#ecdcf1;max-width:52ch}
+.contact .btn-light{margin-top:26px}
+.contact-card{background:var(--surface);color:var(--ink);border-radius:var(--radius);padding:10px 28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.contact-card .row{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:14.5px;align-items:baseline}
+.contact-card .row:last-child{border-bottom:0}
+.contact-card .k{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);flex:none}
+.contact-card .v{text-align:right;overflow-wrap:anywhere}
+.contact-card a{font-weight:600;color:var(--accent-ink);border-bottom:1px solid var(--accent-tint)}
+.contact-card a:hover{border-color:var(--accent)}
+footer{padding:40px 0 48px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--faint);align-items:baseline}
+.foot .motto{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--muted)}
+
+@media (max-width:940px){
+  .hero-grid,.feat-stage,.fund-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-photo{max-width:400px;margin-right:14px}
+  .dir-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2n){border-right:0}
+  .stat:nth-child(2n+1){padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .nav-links{position:absolute;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:12px 20px 18px;display:none}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 14px}
+  .nav-links a.nav-cta{margin:8px 0 0;text-align:center}
+  .menu-btn{display:grid;place-items:center}
+  .brand small{display:none}
+  section{padding:64px 0}
+  .pub{grid-template-columns:190px 1fr;gap:20px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .pub{grid-template-columns:1fr;gap:14px;padding:22px 0}
+  .pub-thumb{aspect-ratio:16/9;max-width:460px}
+  .pub-thumb.empty{display:none}
+  .fund-row{grid-template-columns:1fr auto}
+  .fund-row .period{grid-column:1/-1}
+  .search-box{flex:1 1 0}
+  .contact-card{padding:6px 20px}
+  .contact-card .row{flex-direction:column;gap:3px}.contact-card .v{text-align:left}
+  .stat{padding:22px 14px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
 </head>
 <body>
-  <header>
-    <h1>Dr. Guochen Ning</h1>
-    <p style="font-style: italic; font-family: 'Brush Script MT', cursive; font-size: 1.2rem;">
-      To the pioneers who lead, the companions who walk beside, and the successors yet to stride.
-    </p>
-    <p>Assistant Professor | Tsinghua University</p>
-    <img src="Photo.jpg" alt="Guochen Ning" class="profile-img" />
-    <p>Email: ningguochen@tsinghua.edu.cn</p>
-    <p>
-      <a href="https://scholar.google.com.hk/citations?user=vSsdec8AAAAJ&hl=en">Google Scholar</a> |
-      <a href="https://orcid.org/0000-0003-0282-7303">ORCID</a> |
-      <a href="https://www.researchgate.net/profile/Guochen-Ning?ev=prf_overview">ResearchGate</a>
-    </p>
-    <p class="counter">Visitor count: <span id="visits"></span></p>
-  </header>
 
-  <nav>
-    <button onclick="showSection('about')" class="active">About Me</button>
-    <button onclick="showSection('cv')">CV</button>
-    <button onclick="showSection('awards')">Awards</button>
-    <button onclick="showSection('talks')">Talks</button>
-    <button onclick="showSection('publications')">Publications</button>
-    <button onclick="showSection('funding')">Funding</button>
-  </nav>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><b id="brandName" style="font-weight:600">Guochen Ning</b><span>.</span><small>Medical Robotics · AI</small></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#research" data-nav="research">Research</a>
+      <a href="#featured" data-nav="featured">Featured Work</a>
+      <a href="#publications" data-nav="publications">Publications</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
 
-  <section id="about" class="section active">
-    <h2>About Me</h2>
-    <p>
-        <strong>Dr. Ning (宁国琛) is currently an Assistant Professor and a Principal Investigator (PI) at Tsinghua University.</strong>
-    His research interests encompass <strong>structural design and autonomous control of medical robots, with a particular emphasis on intelligence</strong>. He also concentrates on research areas involving robot learning and the intersection of robotics and artificial intelligence (AI), with the ultimate goal of achieving autonomous medical robots capable of performing medical tasks in the future.2027年1月有1博士名额，欢迎相关方向同学邮件沟通。
-</p>
-  </section>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="hero-motto" id="heroMotto"></p>
+        <h1 id="heroTitle"></h1>
+        <p class="hero-role" id="heroRole"></p>
+        <p class="hero-bio" id="heroBio"></p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#featured">▶ &nbsp;Featured work</a>
+          <a class="btn btn-ghost" href="#publications">Browse publications</a>
+        </div>
+        <div class="hero-links" id="heroLinks"></div>
+      </div>
+      <figure class="hero-photo">
+        <div class="photo-wrap"><img id="heroPhoto" alt=""></div>
+        <figcaption><span id="heroCapL"></span><span id="heroCapR"></span></figcaption>
+      </figure>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
 
-  <section id="cv" class="section">
-    <h2>Curriculum Vitae</h2>
-    <h3>Education</h3>
-    <ul>
-      <li>Ph.D. in Biomedical Engineering, Tsinghua University, 2017–2021</li>
-      <li>B.Eng., MA.Sc. in Biomedical Engineering [Top Class], Northeastern University, 2011–2017</li>
-    </ul>
-    <h3>Work Experience</h3>
-    <ul>
-      <li>Assistant Professor, Tsinghua University, 2023–Present</li>
-      <li>Assistant Research Fellow, Tsinghua University, 2021–2023</li>
-    </ul>
-  </section>
+<!-- ── Research directions ── -->
+<section id="research">
+  <div class="wrap">
+    <p class="eyebrow">Research</p>
+    <h2 class="sec-title" id="researchTitle"></h2>
+    <p class="sec-lead" id="researchLead"></p>
+    <div class="dir-grid" id="dirGrid"></div>
+  </div>
+</section>
 
-  <section id="awards" class="section">
-    <h2>Awards</h2>
-    <ul>
-      <li>Young Excellent Paper Award from Chinese Society of Biomedical Engineering. 2022</li>
-      <li>Outstanding Graduates Award from Tsinghua University. 2021</li>
-      <li>Outstanding Doctorial Dissertation Award from Tsinghua University. 2021</li>
-      <li>Excellent Paper Award from The 15th Asian Conference on Computer-Aided Surgery. 2019</li>
-      <li>`Young Excellent Paper Award` from Chinese Society of Biomedical Engineering. 2019</li>
-    </ul>
-  </section>
+<!-- ── Featured work (video stage) ── -->
+<section class="featured" id="featured">
+  <div class="wrap">
+    <p class="eyebrow">Featured Work</p>
+    <h2 class="sec-title" id="featHeading"></h2>
+    <p class="sec-lead" id="featLead"></p>
+    <div class="feat-tabs" role="tablist" aria-label="Featured achievements" id="featTabs"></div>
+    <div class="feat-stage">
+      <div>
+        <div class="video-frame" id="featFrame">
+          <button class="poster" id="featPoster" type="button" aria-label="Enlarge graphical abstract"><img id="featPosterImg" alt=""></button>
+          <button class="video-overlay" id="featPlay" type="button" aria-label="Play demonstration video" hidden>
+            <span class="play-btn"><svg width="28" height="28" viewBox="0 0 24 24" fill="#660874"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+          </button>
+          <div id="featPlayer" hidden></div>
+        </div>
+        <div class="video-caption"><span id="featCaption"></span><span class="soon" id="featSoon"></span></div>
+      </div>
+      <div class="feat-info">
+        <p class="venue-line" id="featVenue"></p>
+        <h3 id="featTitle"></h3>
+        <p class="authors" id="featAuthors"></p>
+        <p class="desc" id="featDesc"></p>
+        <div class="dir-tags" id="featTags" style="margin-top:18px"></div>
+        <a class="btn btn-light" id="featLink" href="#" target="_blank" rel="noopener">Read the paper ↗</a>
+        <div class="feat-progress" id="featProgress"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <section id="talks" class="section">
-    <h2>Talks</h2>
-    <ul>
-      <li></li>
-      <li></li>
-    </ul>
-  </section>
+<!-- ── Publications ── -->
+<section id="publications">
+  <div class="wrap">
+    <p class="eyebrow">Publications</p>
+    <h2 class="sec-title" id="pubHeading">Selected publications</h2>
+    <p class="sec-lead">Each entry comes with its graphical abstract — click an image to enlarge. Filter by research direction or year, or search by keyword. <span style="color:var(--faint)">* Corresponding author · † Equal contribution</span></p>
+    <div class="pub-tools">
+      <div class="chips" id="themeChips"></div>
+      <label class="search-box">⌕ <input id="pubSearch" type="search" placeholder="Search title, author, venue…" aria-label="Search publications"></label>
+      <select class="year" id="yearSelect" aria-label="Filter by year"><option value="all">All years</option></select>
+    </div>
+    <p class="pub-count" id="pubCount" aria-live="polite"></p>
+    <div class="pub-list" id="pubList"></div>
+    <div class="pub-more" id="pubMore" hidden><button class="btn btn-ghost" id="pubMoreBtn" type="button"></button></div>
+  </div>
+</section>
 
-  <section id="publications" class="section">
-      <h2>Publications</h2>
-      <h3>2026</h3>
-      <div class="publication">
-          <img src="nc2026.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>A lightweight portable ultrasound robot for autonomous liver sonography</strong><br />
-              Zihan Li†, Yixiao Xu†, Lei Zhang, Taiyu Han, Xinshan Yang, Yingni Wang, Mingxuan Liu, Shenghai Xin, Linxun Liu, Hongen Liao*, <strong>Guochen Ning*</strong><br />
-              <em><strong>Nature Communications</strong></em>, 2026<br />
-              <a href="https://www.nature.com/articles/s41467-026-79007-5">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="MIA2026.png" alt="Graphical abstract" />
-          <div>
-              <strong>BeyondPixelAlignment: Anatomy-and Text-Guided Diffusion for CT/MRI-to-Ultrasound Synthesis</strong><br />
-              Yingni Wang†, Lei Zhang†, Chuanhao Zhang, Zhuhao Wang, Haojie Han, Jianwen Luo, Hongen Liao, Ye Li*, Fang Chen*, <strong>Guochen Ning*</strong><br />
-              <em>Medical Image Analysis</em>, 2026<br />
-              <a href="https://www.sciencedirect.com/science/article/pii/S1361841526004895?via%3Dihub">[Link]</a>
-          </div>
-      </div>   
-      <div class="publication">
-          <img src="ijcars2026.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Automatic probe guidance for volumetric liver ultrasound acquisition via imitation learning from a virtual expert</strong><br />
-              Taiyu Han, Hanying Liang, Qi Zeng, Yan Kang, Hongen Liao, <strong>Guochen Ning*</strong><br />, Septimiu E. Salcudean*<br />
-              <em>International Journal of Computer Assisted Radiology and Surgery</em>, 2026<br />
-              <a href="https://link.springer.com/article/10.1007/s11548-026-03787-w">[Link]</a>
-          </div>
-      </div> 
-      <div class="publication">
-          <img src="iros2026_2.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>From Gaze to Action: A Hands-Free Robotic Ultrasound System via Gaze-Embodied Perception</strong><br />
-              Taiyu Han,Jiayuan Liu,Hanying Liang,Yan Kang, Hongen Liao, <strong>Guochen Ning*</strong><br />
-              <em>IEEE/RSJ IROS 2026</em>, 2026<br />
-              <a href="https://ieeexplore.ieee.org/abstract/document/11777452">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="iros2026.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>HSD-MM: Hierarchical Shallow-Deep Multimodal Policy for Autonomous Bronchoscope Navigation and Control</strong><br />
-              Zhiwei Zhang, Yiguang Yang, Hongen Liao, <strong>Guochen Ning*</strong><br />
-              <em>IEEE/RSJ IROS 2026</em>, 2026<br />
-              <a href="https://rasevents.org/uploads/documents/pdfviewer/c1/86/232961-3414.pdf">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="miccai2026.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>GCM-Net: Anatomy-Aware Gaussian-Contrastive Multi-Layer Fusion Network for Abdominal Ultrasound Standard Plane Classification</strong><br />
-              Anqi Wang,Zihan Li,Lei Zhang,Xinye	Zhang,Yingni Wang,Xinshan	Yang,	Mingxuan Liu,Xiuming Wang, Hongen Liao, <strong>Guochen Ning*</strong><br />
-              <em>MICCAI 2026</em>, 2026<br />
-              <a href="https://link.springer.com/chapter/10.1007/978-3-032-38236-8_22">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="tbme2026.png" alt="Graphical abstract" />
-          <div>
-              <strong>A Progressive Gaussian Splatting Framework for Monocular‑Only High‑Fidelity Surgical Scene Reconstruction (IEEE EMBC TOP 7%)</strong><br />
-              Yuchao Zheng, Jianing Zhang, Yutong Wu, Hongen Liao, <strong>Guochen Ning*</strong><br />
-              <em>IEEE Transactions in Biomedical Engineering</em>, 2026<br />
-              <a href="https://doi.org/10.1109/TBME.2026.3701768">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="icra2026.png" alt="Graphical abstract" />
-          <div>
-              <strong>Breaking the Latency Barrier: Synergistic Perception and Control for High-Frequency 3D Ultrasound Servoing (Oral)</strong><br />
-              Yizhao Qian, Yujie Zhu, Jiayuan Luo, Li Liu, Yixuan Yuan, Hongen Liao, <strong>Guochen Ning*</strong><br />
-              <em>IEEE ICRA</em>, 2026<br />
-              <a href="https://ieeexplore.ieee.org/abstract/document/11697234">[Link]</a>
-          </div>
-      </div>
-      <h3>2025</h3>
-      <div class="publication">
-          <img src="tbme2025_liang.png" alt="Graphical abstract" />
-          <div>
-              <strong>Quasi-static Elastography-driven Automated Robotic Ultrasound Screening and Localization</strong><br />
-              Hanying Liang, Shipeng Zhang, <strong>Guochen Ning*</strong>, Jianwen Luo, Hongen Liao<br />
-              <em>IEEE Transactions in Biomedical Engineering</em>, 2025<br />
-              <a href="https://ieeexplore.ieee.org/document/11283009">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="rbme2025.png" alt="Graphical abstract" />
-          <div>
-              <strong>Toward Clinical Applications of Intelligent Robotic Ultrasound Systems</strong><br />
-              Taiyu Han, <strong>Guochen Ning*</strong>, Hanying Liang, Zihan Li, Zhongliang Jiang, Fang Chen, Yan Kang, Jianwen Luo, Hongen Liao*<br />
-              <em>IEEE Reviews in Biomedical Engineering</em>, 2025<br />
-              <a href="https://ieeexplore.ieee.org/document/11190463">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="RAL2025.png" alt="Graphical abstract" />
-          <div>
-              <strong>Contact-aware Prediction for Reliable Autonomous Deformable Tissue Retraction in Robotic Surgery</strong><br />
-              Jiaqi Chen, Yujie Zhu, <strong>Guochen Ning*</strong>, Hongen Liao<br />
-              <em>IEEE Robotics and Automation Letters</em>, 2025<br />
-              <a href="https://ieeexplore.ieee.org/document/11123832">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="miccai2025.png" alt="Graphical abstract" />
-          <div>
-              <strong>Seeing Beyond the Surface: Retinal Thickness Prediction from Color Fundus Photography for DME Management  (Early accepted)</strong><br />
-              Wenquan Cheng1,Yihua Sun, Jinyuan Wang, Jia Guo, Zihan Li, Zhuhao Wang, <strong>Guochen Ning*</strong>, Yingfeng Zheng, Hongen Liao, Tienyin Wong, Sujeon Song*<br />
-              <em>MICCAI</em>, 2025<br />
-              <a href="https://papers.miccai.org/miccai-2025/paper/1179_paper.pdf#:~:text=In%20this%20paper%2C%20we%20propose%20a%20novel%20Global-to-Local,first%20attempt%20to%20predict%20RTM%20solely%20from%20C-FP.">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="embc2025.png" alt="Graphical abstract" />
-          <div>
-              <strong>SurGSplat: Progressive Geometry-Constrained Gaussian Splatting for Surgical Scene Reconstruction</strong><br />
-              Y Zheng, J Zhang, <strong>G Ning*</strong>, H Liao<br />
-              <em>IEEE EMBC</em>, 2025<br />
-              <a href="https://surgsplat.github.io/">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="AIS2025.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>A Soft-Tip Hydraulically Steerable Catheter for Enhanced Flexibility and Safety in Vascular Interventions</strong><br />
-              J Kang, Y Wang, J Liu, Z Wang, X Yang, J Wang, <strong>G Ning*</strong>, B Zhang*, H Liao*<br />
-              <em>Advanced Intelligent Systems</em>, 2025<br />
-              <a href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/aisy.202500099">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="tmrb2025.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Autonomous Deformable Tissue Retraction System Based on 2D Visual Representation and Asymmetric Reinforcement Learning for Robotic Surgery</strong><br />
-              J Chen, <strong>G Ning*</strong>, L Ma, H Liao<br />
-              <em>IEEE Transactions on Medical Robotics and Bionics</em>, 2025<br />
-              <a href="https://doi.org/10.1109/TMRB.2025.3560399">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="olt.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Computational multi-angle optical coherence tomography using implicit neural representation</strong><br />
-              Y Li, C Zhang, T Huang, Y Fan, <strong>G Ning</strong>, H Liao*<br />
-              <em>Optics & Laser Technology</em>, 2025<br />
-              <a href="https://doi.org/10.1016/j.optlastec.2025.112551">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="tbme2025_2.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Amber Light-Assisted CBI Endoscopy for Superior Deep Vascular Visualization and Blood-Containing Tissue Depth Differentiation</strong><br />
-              S Zhang, T Xie, G Tuya, <strong>G Ning</strong>, L Ma, Z Zhao, Y Fu, H Liao*<br />
-              <em>IEEE Transactions on Biomedical Engineering</em>, 2025<br />
-              <a href="https://doi.org/10.1109/TBME.2025.3545853">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="tbme2025_1.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>A compact monocular dual-view 3D endoscope imaging system based on dichroic prism for minimally invasive surgery</strong><br />
-              X Wei, T Huang, <strong>G Ning</strong>, J Wang, S Zhang, H Liang, Y Zhai, L Ma, H Liao*<br />
-              <em>IEEE Transactions on Biomedical Engineering</em>, 2025<br />
-              <a href="https://doi.org/10.1109/TBME.2025.3545764">[Link]</a>
-          </div>
-      </div>
-      <h3>2024</h3>
-      <div class="publication">
-          <img src="miccai2024_2.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Adversarial Diffusion Model for Domain-Adaptive Depth Estimation in Bronchoscopic Navigation</strong><br />
-              Y Yang, <strong>G Ning*</strong>, C Zhong, H Liao<br />
-              <em>MICCAI</em>, 2024<br />
-              <a href="https://doi.org/10.1007/978-3-031-72089-5_5">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="miccai2024_1.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Airway Segmentation Based on Topological Structure Enhancement Using Multi-task Learning</strong><br />
-              X Yang, L Chen, Y Zheng, L Ma, F Chen, <strong>G Ning</strong>, H Liao*<br />
-              <em>MICCAI</em>, 2024<br />
-              <a href="https://doi.org/10.1007/978-3-031-72114-4_9">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="tbme2024_1.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>A Fast-scanning Protocol of Optical Coherence Tomography Angiography Based on Structure-Aware Attention</strong><br />
-              Y Zheng, J Liao, L Ma, <strong>G Ning</strong>, F Chen, C Li, H Liao<br />
-              <em>IEEE Transactions on Biomedical Engineering</em>, 2024<br />
-              <a href="https://doi.org/10.1109/TBME.2024.3424285">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="tmrb2024.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Cable-Driven Light-Weighting and Portable System for Robotic Medical Ultrasound Imaging</strong><br />
-              <strong>G Ning*</strong>, J Wang, H Liao<br />
-              <em>IEEE Transactions on Medical Robotics and Bionics</em>, 2024<br />
-              <a href="https://doi.org/10.1109/TMRB.2024.3422608">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="tie2024.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Inverse-reinforcement-learning-based robotic ultrasound active compliance control in uncertain environments</strong><br />
-              <strong>G Ning</strong>, H Liang, X Zhang, H Liao*<br />
-              <em>IEEE Transactions on Industrial Electronics</em>, 2024<br />
-              <a href="https://doi.org/10.1109/TIE.2023.3250767">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="mia2024.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>One-shot neuroanatomy segmentation through online data augmentation and confidence aware pseudo label</strong><br />
-              L Zhang, <strong>G Ning</strong>, H Liang, B Han, H Liao<br />
-              <em>Medical Image Analysis</em>, 2024<br />
-              <a href="https://doi.org/10.1016/10.1016/j.media.2024.103182">[Link]</a>
-          </div>
-      </div>
-      <h3>2023</h3>
-      <div class="publication">
-          <img src="ldh2023.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Large language models and their impact in ophthalmology</strong><br />
-              Bjorn Kaijun Betzler, Haichao Chen, Ching-Yu Cheng, Cecilia S Lee, <strong>G Ning</strong>, Su Jeong Song, Aaron Y Lee, Ryo Kawasaki, Peter van Wijngaarden, Andrzej Grzybowski, Mingguang He, Dawei Li, An Ran Ran, Daniel Shu Wei Ting, Kelvin Teo, Paisan Ruamviboonsuk, Sobha Sivaprasad, Varun Chaudhary, Ramin Tadayoni, Xiaofei Wang, Carol Y Cheung, Yingfeng Zheng, Ya Xing Wang, Yih Chung Tham, Tien Yin Wong<br />
-              <em>The Lancet Digital Health</em>, 2023<br />
-              <a href="https://doi.org/10.1016/S2589-7500(23)00201-7">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="jbhi2023.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>A segmentation framework with unsupervised learning-based label mapper for the ventricular target of intracranial germ cell tumor</strong><br />
-              X Wang, S Liu, N Yang, F Chen, L Ma, <strong>G Ning</strong>, H Zhang, X Qiu, H Liao*<br />
-              <em>IEEE Journal of Biomedical and Health Informatics</em>, 2023<br />
-              <a href="https://doi.org/10.1109/JBHI.2023.3310492">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="mia2023.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Anatomically constrained and attention-guided deep feature fusion for joint segmentation and deformable medical image registration</strong><br />
-              HG Khor,<strong>G Ning</strong>, Y Sun, X Lu, X Zhang, H Liao*<br />
-              <em>Medical Image Analysis</em>, 2023<br />
-              <a href="https://doi.org/10.1016/j.media.2023.102811">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="bst2023.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>The potential of'Segment Anything'(SAM) for universal intelligent ultrasound image guidance</strong><br />
-              <strong>G Ning*</strong>, H Liang, Z Jiang, H Zhang, H Liao<br />
-              <em>Bioscience trends</em>, 2023<br />
-              <a href="https://doi.org/10.5582/bst.2023.01119">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="tbme2023.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Autonomous robotic ultrasound vascular imaging system with decoupled control strategy for external-vision-free environments</strong><br />
-              <strong>G Ning</strong>, H Liang, X Zhang, H Liao<br />
-              <em>IEEE Transactions on Biomedical Engineering</em>, 2023<br />
-              <a href="https://doi.org/10.1109/TBME.2023.3279114">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="isbi2023.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Doppler image-based weakly-supervised vascular ultrasound segmentation with transformer</strong><br />
-              <strong>G Ning</strong>, H Liang, F Chen, X Zhang, H Liao*<br />
-              <em>ISBI</em>, 2023<br />
-              <a href="https://doi.org/10.1016/j.media.2023.xxxxx">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="tmech2023.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>A novel miniature spring-based continuum manipulator for minimally invasive surgery: Design and evaluation</strong><br />
-              J Wang, C Hu, <strong>G Ning</strong>, L Ma, X Zhang, H Liao*<br />
-              <em>IEEE/ASME Transactions on Mechatronics</em>, 2023<br />
-              <a href="https://doi.org/10.1109/TMECH.2023.3252279">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="cmig2022.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Symmetric pyramid network for medical image inverse consistent diffeomorphic registration</strong><br />
-              L Zhang, <strong>G Ning</strong>, L Zhou, H Liao*<br />
-              <em>Computerized Medical Imaging and Graphics</em>, 2023<br />
-              <a href="https://doi.org/10.1016/j.media.2023.xxxxx">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="tbme2022.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Immunohistochemical index prediction of breast cancer by using hybrid ultrasound data</strong><br />
-              F Chen, H Han, <strong>G Ning</strong>, B Wen, H Liao, W Kong, D Zhang<br />
-              <em>IEEE Transactions on Biomedical Engineering</em>, 2023<br />
-              <a href="https://doi.org/10.1016/j.media.2023.xxxxx">[Link]</a>
-          </div>
-      </div>
-      <h3>2022</h3>
-      <div class="publication">
-          <img src="isbi2022.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Spatial position estimation method for 3d ultrasound reconstruction based on hybrid transfomers</strong><br />
-              <strong>G Ning</strong>, H Liang, L Zhou, X Zhang, H Liao<br />
-              <em>ISBI</em>, 2022<br />
-              <a href="https://doi.org/10.1016/j.media.2023.xxxxx">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="jbhi2022.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Ultrasound speckle reduction using wavelet-based generative adversarial network</strong><br />
-              HG Khor#, <strong>G Ning#</strong>, X Zhang, H Liao*<br />
-              <em>IEEE Journal of Biomedical and Health Informatics</em>, 2022<br />
-              <a href="https://doi.org/10.1016/j.media.2023.xxxxx">[Link]</a>
-          </div>
-      </div>
-      <h3>2021-2018</h3>
-      <div class="publication">
-          <img src="ijcars2021.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Force-guided autonomous robotic ultrasound scanning control method for soft uncertain environment</strong><br />
-              <strong>G Ning</strong>, J Chen, X Zhang, H Liao*<br />
-              <em>International Journal of Computer Assisted Radiology and Surgery</em>, 2022<br />
-              <a href="https://doi.org/10.1016/j.media.2023.xxxxx">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="tbme2021.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Autonomic robotic ultrasound imaging system based on reinforcement learning</strong><br />
-              <strong>G Ning</strong>, X Zhang, H Liao*<br />
-              <em>IEEE transactions on biomedical engineering </em>, 2021<br />
-              <a href="https://doi.org/10.1016/j.media.2023.xxxxx">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="thro2020.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Real-time and multimodality image-guided intelligent HIFU therapy for uterine fibroid</strong><br />
-              <strong>G Ning</strong>, X Zhang, Q Zhang, Z Wang, H Liao*<br />
-              <em>Theranostics</em>, 2020<br />
-              <a href="https://doi.org/10.1016/j.media.2023.xxxxx">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="hlt2019.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Morphological active contour without edge‐based model for real‐time and non‐rigid uterine fibroid tracking in HIFU treatment</strong><br />
-              <strong>G Ning</strong>, X Zhang, H Liao<br />
-              <em>Healthcare Technology Letters</em>, 2019<br />
-              <a href="https://doi.org/10.1016/j.media.2023.xxxxx">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="teaser1.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Augmented reality surgical navigation with accurate CBCT-patient registration for dental implant placement</strong><br />
-              L Ma, W Jiang, B Zhang, X Qu,<strong>G Ning</strong>, X Zhang, H Liao<br />
-              <em>Medical & biological engineering & computing</em>, 2018<br />
-              <a href="https://doi.org/10.1016/j.media.2023.xxxxx">[Link]</a>
-          </div>
-      </div>
-      <div class="publication">
-          <img src="teaser1.jpg" alt="Graphical abstract" />
-          <div>
-              <strong>Moving-tolerant augmented reality surgical navigation system using autostereoscopic three-dimensional image overlay</strong><br />
-              C Ma, G Chen, X Zhang, <strong>G Ning</strong>, H Liao<br />
-              <em>IEEE journal of biomedical and health informatics</em>, 2018<br />
-              <a href="https://doi.org/10.1016/j.media.2023.xxxxx">[Link]</a>
-          </div>
-      </div>
-  </section>
+<!-- ── Projects & funding ── -->
+<section id="projects" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Projects &amp; Funding</p>
+    <h2 class="sec-title" id="projTitle"></h2>
+    <p class="sec-lead" id="projLead"></p>
+    <div class="fund-grid">
+      <div class="fund-table" id="fundTable"></div>
+      <aside class="fund-note">
+        <h3 id="invTitle"></h3>
+        <p id="invLead"></p>
+        <ul id="invList"></ul>
+      </aside>
+    </div>
+  </div>
+</section>
 
-  <section id="funding" class="section">
-      <h2>Funding</h2>
-      <ul>
-          <li><strong>Principal Investigator</strong>  The National Key Research and Development Program of China (2025YFC****700), RMB ¥ 2,000,000, 2026-2027</li>
-      </ul>
-      <ul>
-          <li><strong>Principal Investigator</strong>  National Natural Science Foundation of China (824*****) , RMB ¥ 480,000, 2025-2029</li>
-      </ul>
-      <ul>
-          <li><strong>Principal Investigator</strong>  Scholar of Young Talent Promoting Project (青年人才托举), RMB ¥ 300,000, 2024-2026</li>
-      </ul>
-      <ul>
-          <li><strong>Principal Investigator</strong>   National Natural Science Foundation of China (622*****), RMB ¥ 300,000, 2023-2025</li>
-      </ul>
-      <ul>
-          <li><strong>Principal Investigator</strong>    ‘Tsinghua Huiyan’ Talent Foundation of Tsinghua University, RMB ¥ 600,000, 2021-2023</li>
-      </ul>
-      <ul>
-          <li><strong>Principal Investigator</strong>    China Postdoctoral Science Foundation (2021M******), RMB ¥ 80,000, 2021-2023</li>
-      </ul>
-      <ul>
-          <li><strong>Investigator</strong>   The National Key Research and Development Program of China (2022YFC*******), RMB ¥ 51,200,000, 2022-2025</li>
-      </ul>
-      <ul>
-          <li><strong>Investigator</strong>   The National Key Research and Development Program of China (2023YFC*******), RMB ¥ 2,550,000, 2023-2026</li>
-      </ul>
-      <ul>
-          <li><strong>Investigator</strong>  National Natural Science Foundation of China (820*****), RMB ¥ 7,310,000, 2020-2024</li>
-      </ul>
-      <ul>
-          <li><strong>Investigator</strong>   The National Key Research and Development Program of China (2017YFC*******), RMB ¥ 7,000,000, 2015-2019</li>
-      </ul>
-  </section>
+<!-- ── Contact ── -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2 id="contactTitle"></h2>
+      <p class="lead" id="contactText"></p>
+      <a class="btn btn-light" id="contactBtn" href="#">✉ &nbsp;Send an email</a>
+    </div>
+    <aside class="contact-card" id="contactCard"></aside>
+  </div>
+</section>
 
-  <script>
-    function showSection(id) {
-      document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
-    }
+<footer>
+  <div class="wrap foot">
+    <span id="footLeft"></span>
+    <span class="motto" id="footMotto"></span>
+  </div>
+</footer>
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const visitsElement = document.getElementById('visits');
-      let visits = localStorage.getItem('visitCount') || 0;
-      visits = parseInt(visits) + 1;
-      localStorage.setItem('visitCount', visits);
-      visitsElement.textContent = visits;
-    });
-  </script>
-  <script data-goatcounter="https://ningguochen.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Graphical abstract">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">×</button>
+  <figure><img id="lightboxImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><figcaption id="lightboxCap"></figcaption></figure>
+</div>
+
+<noscript><p style="padding:24px;text-align:center">Dr. Guochen Ning · Assistant Professor &amp; PI, Tsinghua University · ningguochen@tsinghua.edu.cn — please enable JavaScript to view this site.</p></noscript>
+
+<!-- 网站内容：全部在 content.js 中维护 -->
+<script src="content.js"></script>
+<script>
+(function(){
+'use strict';
+var S = window.SITE;
+if(!S){
+  var e=document.createElement('div'); e.className='site-error';
+  e.textContent='content.js 未能加载或存在语法错误（常见原因：缺少逗号、引号或括号不成对）。请对照 README.md 检查最近一次修改。';
+  document.body.insertBefore(e, document.body.firstChild); return;
+}
+var IMG='images/';
+var $=function(id){return document.getElementById(id);};
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function authorsHtml(a){ return esc(a).replace(/\b(Guochen Ning|G\.? Ning)\b/g,'<b>$1</b>'); }
+var P=S.profile, DIRS=S.research.directions, PUBS=S.publications, FEAT=S.featured.items;
+var dirById={}; DIRS.forEach(function(d){dirById[d.id]=d;});
+var years=PUBS.map(function(p){return p.year;}).filter(Boolean);
+var yearRange=years.length?(Math.min.apply(null,years)+'–'+Math.max.apply(null,years)):'';
+function fill(t){ return String(t).replace('{publications}',PUBS.length).replace('{directions}',DIRS.length).replace('{piProjects}',S.projects.pi.length).replace('{yearRange}',yearRange); }
+
+/* ── Hero ── */
+$('brandName').textContent=P.name;
+$('heroMotto').textContent='“'+P.motto+'”';
+$('heroTitle').innerHTML=esc(P.headline)+' <em>'+esc(P.headlineAccent)+'</em>';
+$('heroRole').innerHTML='<b>Dr. '+esc(P.name)+'</b> · '+esc(P.role)+', '+esc(P.affiliation);
+$('heroBio').textContent=P.bio;
+$('heroPhoto').src=IMG+P.photo; $('heroPhoto').alt='Portrait of Dr. '+P.name;
+$('heroCapL').textContent=P.name+(P.nameZh?' · '+P.nameZh:''); $('heroCapR').textContent=P.affiliation;
+$('heroLinks').innerHTML='<a href="mailto:'+esc(P.email)+'">'+esc(P.email)+'</a>'+P.links.map(function(l){return '<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>';}).join('');
+$('stats').innerHTML=S.stats.map(function(s){return '<div class="stat"><div class="num">'+esc(fill(s.value))+'</div><div class="lbl">'+esc(fill(s.label))+'</div></div>';}).join('');
+
+/* ── Research ── */
+$('researchTitle').textContent=S.research.title; $('researchLead').textContent=S.research.lead;
+$('dirGrid').innerHTML=DIRS.map(function(d,i){
+  var n=PUBS.filter(function(p){return (p.themes||[]).indexOf(d.id)>-1;}).length;
+  return '<article class="dir"><div class="dir-img"><img src="'+IMG+esc(d.image)+'" alt="'+esc(d.title)+'"></div><div class="dir-body">'+
+    '<p class="dir-no">0'+(i+1)+(d.titleZh?'<span>'+esc(d.titleZh)+'</span>':'')+'</p><h3>'+esc(d.title)+'</h3><p class="desc">'+esc(d.desc)+'</p>'+
+    '<div class="dir-tags">'+(d.tags||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')+'</div>'+
+    '<div class="dir-more"><button type="button" data-goto="'+esc(d.id)+'">View '+n+' publication'+(n===1?'':'s')+' →</button></div></div></article>';
+}).join('');
+
+/* ── Featured ── */
+$('featHeading').innerHTML=esc(S.featured.title)+' <span style="color:var(--accent-light)">'+esc(S.featured.titleAccent)+'</span>';
+$('featLead').textContent=S.featured.lead;
+var featIdx=0, featTimer=null, autoRotate=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var tabsEl=$('featTabs'), progEl=$('featProgress');
+FEAT.forEach(function(f,i){
+  var b=document.createElement('button'); b.className='feat-tab'; b.type='button'; b.setAttribute('role','tab'); b.textContent=f.tab;
+  b.addEventListener('click',function(){stopRotate(); showFeatured(i);}); tabsEl.appendChild(b);
+  var p=document.createElement('button'); p.type='button'; p.innerHTML='<span>0'+(i+1)+'</span>'; p.setAttribute('aria-label','Show '+f.tab);
+  p.addEventListener('click',function(){stopRotate(); showFeatured(i);}); progEl.appendChild(p);
+});
+function videoEmbed(url){
+  var m;
+  if((m=url.match(/bilibili\.com\/video\/(BV[0-9A-Za-z]+)/))) return '<iframe src="https://player.bilibili.com/player.html?bvid='+m[1]+'&autoplay=1&high_quality=1" allow="autoplay; fullscreen" allowfullscreen title="Demonstration video"></iframe>';
+  if((m=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{6,})/))) return '<iframe src="https://www.youtube.com/embed/'+m[1]+'?autoplay=1&rel=0" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="Demonstration video"></iframe>';
+  return '<video src="'+esc(url)+'" controls autoplay playsinline></video>';
+}
+function showFeatured(i){
+  featIdx=i; var f=FEAT[i];
+  tabsEl.querySelectorAll('.feat-tab').forEach(function(b,j){b.setAttribute('aria-selected', j===i?'true':'false');});
+  progEl.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on', j===i);});
+  $('featPlayer').innerHTML=''; $('featPlayer').hidden=true; $('featPoster').hidden=false;
+  $('featPosterImg').src=IMG+f.image; $('featPosterImg').alt='Graphical abstract: '+f.title;
+  $('featPlay').hidden=!f.video;
+  $('featCaption').textContent='Graphical abstract — '+f.venue;
+  $('featSoon').textContent=f.video?'▶ Demo video':'Demo video coming soon';
+  $('featVenue').textContent=f.venue; $('featTitle').textContent=f.title;
+  $('featAuthors').innerHTML=authorsHtml(f.authors); $('featDesc').textContent=f.desc;
+  $('featTags').innerHTML=(f.tags||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('');
+  $('featLink').href=f.link||'#'; $('featLink').hidden=!f.link;
+}
+function stopRotate(){ autoRotate=false; clearInterval(featTimer); }
+$('featPlay').addEventListener('click',function(){
+  stopRotate(); var f=FEAT[featIdx];
+  $('featPlayer').innerHTML=videoEmbed(f.video); $('featPlayer').hidden=false; $('featPlay').hidden=true; $('featPoster').hidden=true;
+});
+$('featPoster').addEventListener('click',function(){ stopRotate(); var f=FEAT[featIdx]; openLightbox(IMG+f.image, f.venue, f.title, f.link); });
+showFeatured(0);
+if(autoRotate && FEAT.length>1){
+  var stage=document.querySelector('.feat-stage'), hover=false;
+  stage.addEventListener('mouseenter',function(){hover=true;}); stage.addEventListener('mouseleave',function(){hover=false;});
+  featTimer=setInterval(function(){ if(document.hidden||hover||$('lightbox').classList.contains('open')) return; showFeatured((featIdx+1)%FEAT.length); }, 8000);
+}
+
+/* ── Publications ── */
+$('pubHeading').textContent='Selected publications'+(yearRange?', '+yearRange:'');
+var chipsEl=$('themeChips'), curTheme='all', expanded=false, INITIAL=10;
+chipsEl.innerHTML='<button class="chip" type="button" data-theme="all" aria-pressed="true">All<small>'+PUBS.length+'</small></button>'+DIRS.map(function(d){
+  var n=PUBS.filter(function(p){return (p.themes||[]).indexOf(d.id)>-1;}).length;
+  return '<button class="chip" type="button" data-theme="'+esc(d.id)+'" aria-pressed="false">'+esc(d.short||d.title)+'<small>'+n+'</small></button>';
+}).join('');
+var yearSel=$('yearSelect');
+Array.from(new Set(years)).sort(function(a,b){return b-a;}).forEach(function(y){ var o=document.createElement('option'); o.value=y; o.textContent=y; yearSel.appendChild(o); });
+function renderPubs(){
+  var q=$('pubSearch').value.trim().toLowerCase(), yv=yearSel.value;
+  var list=PUBS.filter(function(p){ return (curTheme==='all'||(p.themes||[]).indexOf(curTheme)>-1)&&(yv==='all'||String(p.year)===yv)&&(!q||(p.title+' '+p.authors+' '+p.venue+' '+(p.note||'')).toLowerCase().indexOf(q)>-1); });
+  var filtered=curTheme!=='all'||yv!=='all'||!!q;
+  var shown=(filtered||expanded)?list:list.slice(0,INITIAL);
+  $('pubCount').textContent='SHOWING '+shown.length+' OF '+(filtered?list.length+' MATCHING · '+PUBS.length+' TOTAL':PUBS.length+' PUBLICATIONS');
+  $('pubMore').hidden=shown.length>=list.length;
+  $('pubMoreBtn').textContent='Show all '+list.length+' publications ↓';
+  var el=$('pubList');
+  if(!list.length){ el.innerHTML='<div class="pub-empty"><b>No publications found</b>Try a different keyword, year or research direction.</div>'; return; }
+  el.innerHTML=shown.map(function(p){
+    var idx=PUBS.indexOf(p);
+    var title=p.link?'<a href="'+esc(p.link)+'" target="_blank" rel="noopener">'+esc(p.title)+'</a>':esc(p.title);
+    var thumb=p.image?'<button class="pub-thumb" type="button" data-pub="'+idx+'" aria-label="Enlarge graphical abstract"><img src="'+IMG+esc(p.image)+'" alt="Graphical abstract: '+esc(p.title)+'" loading="lazy" decoding="async"><span class="zoom" aria-hidden="true">⤢</span></button>'
+                     :'<div class="pub-thumb empty" aria-hidden="true">'+esc(p.venue)+'</div>';
+    var tags=(p.themes||[]).filter(function(t){return dirById[t];}).map(function(t){return '<span class="tag">'+esc(dirById[t].short||dirById[t].title)+'</span>';}).join('');
+    return '<article class="pub">'+thumb+'<div><div class="pub-top"><span class="pub-year">'+esc(p.year)+'</span><span class="pub-venue">'+esc(p.venue)+'</span>'+(p.note?'<span class="badge">'+esc(p.note)+'</span>':'')+'</div>'+
+      '<h3>'+title+'</h3><p class="authors">'+authorsHtml(p.authors)+'</p><div class="pub-foot">'+tags+(p.link?'<a class="pub-link" href="'+esc(p.link)+'" target="_blank" rel="noopener">Paper ↗</a>':'')+'</div></div></article>';
+  }).join('');
+}
+function setTheme(t){ curTheme=t; chipsEl.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed', x.dataset.theme===t?'true':'false');}); renderPubs(); }
+chipsEl.addEventListener('click',function(e){ var c=e.target.closest('.chip'); if(c) setTheme(c.dataset.theme); });
+$('pubSearch').addEventListener('input',renderPubs);
+yearSel.addEventListener('change',renderPubs);
+$('pubMoreBtn').addEventListener('click',function(){ expanded=true; renderPubs(); });
+$('pubList').addEventListener('click',function(e){ var b=e.target.closest('.pub-thumb[data-pub]'); if(!b) return; var p=PUBS[+b.dataset.pub]; openLightbox(IMG+p.image, p.venue+' · '+p.year, p.title, p.link); });
+$('dirGrid').addEventListener('click',function(e){ var b=e.target.closest('[data-goto]'); if(!b) return; $('pubSearch').value=''; yearSel.value='all'; setTheme(b.dataset.goto); $('publications').scrollIntoView(); });
+renderPubs();
+
+/* ── Lightbox ── */
+var lb=$('lightbox'), lastFocus=null;
+function openLightbox(src, small, title, link){
+  lastFocus=document.activeElement;
+  $('lightboxImg').src=src; $('lightboxImg').alt='Graphical abstract: '+title;
+  $('lightboxCap').innerHTML='<small>'+esc(small)+'</small>'+esc(title)+(link?' &nbsp;<a href="'+esc(link)+'" target="_blank" rel="noopener">Paper ↗</a>':'');
+  lb.classList.add('open'); document.body.style.overflow='hidden'; $('lightboxClose').focus();
+}
+function closeLightbox(){ lb.classList.remove('open'); document.body.style.overflow=''; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+$('lightboxClose').addEventListener('click',closeLightbox);
+lb.addEventListener('click',function(e){ if(e.target===lb) closeLightbox(); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&lb.classList.contains('open')) closeLightbox(); });
+
+/* ── Projects ── */
+var PR=S.projects;
+$('projTitle').textContent=PR.title; $('projLead').textContent=PR.lead;
+$('fundTable').innerHTML=PR.pi.map(function(r){return '<div class="fund-row"><span class="period">'+esc(r.period)+'</span><span class="what">'+esc(r.name)+(r.detail?'<small>'+esc(r.detail)+'</small>':'')+'</span><span class="amount">'+esc(r.amount)+'</span></div>';}).join('');
+$('invTitle').textContent=PR.investigatorTitle; $('invLead').textContent=PR.investigatorLead;
+$('invList').innerHTML=PR.investigator.map(function(r){return '<li><span>'+esc(r.name)+'</span><b>'+esc(r.amount)+'</b></li>';}).join('');
+
+/* ── Contact / footer ── */
+var C=S.contact;
+$('contactTitle').textContent=C.title; $('contactText').textContent=C.text; $('contactBtn').href='mailto:'+P.email;
+$('contactCard').innerHTML=C.rows.map(function(r){return '<div class="row"><span class="k">'+esc(r.label)+'</span><span class="v">'+(r.url?'<a href="'+esc(r.url)+'"'+(/^mailto:/.test(r.url)?'':' target="_blank" rel="noopener"')+'>'+esc(r.text)+'</a>':esc(r.text))+'</span></div>';}).join('');
+$('footLeft').textContent='© '+new Date().getFullYear()+' '+P.name+' · '+P.affiliation;
+$('footMotto').textContent='“'+P.motto+'”';
+
+/* ── Nav ── */
+var menuBtn=$('menuBtn'), navLinks=$('navLinks');
+menuBtn.addEventListener('click',function(){ var open=navLinks.classList.toggle('open'); menuBtn.setAttribute('aria-expanded',open); });
+navLinks.addEventListener('click',function(e){ if(e.target.tagName==='A'){ navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); } });
+if('IntersectionObserver' in window){
+  var navObs=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ document.querySelectorAll('[data-nav]').forEach(function(a){a.classList.toggle('active', a.dataset.nav===e.target.id);}); } }); },{rootMargin:'-40% 0px -55% 0px'});
+  ['research','featured','publications','projects'].forEach(function(id){navObs.observe($(id));});
+}
+})();
+</script>
 </body>
 </html>
